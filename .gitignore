@@ -1,0 +1,17 @@
+# Ignore environment file (contains API keys)
+.env
+
+# Ignore Python cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore virtual environment folders
+.venv/
+venv/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+

@@ -1,21 +1,26 @@
+import os
 import requests
 from colorama import init, Fore
 import geocoder
 from datetime import datetime
 from collections import defaultdict
 import matplotlib.pyplot as plt   # 📊 Import matplotlib
+from dotenv import load_dotenv
 
 # 🟢 Initialize colorama
 print(Fore.BLUE + "🌦️ Welcome to the Weather App!.\n Let me know for which city , i can help you with.") 
 init(autoreset=True)
 
-API_KEY = "c8c80fcd4dd84aef8c7ff3f5f0100bcd"
+load_dotenv()
+API_KEY = os.getenv("OPENWEATHER_API_KEY")
 BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
 FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast"
 
+print("API KEY loaded:", API_KEY[:5] + "*****")
 
 # ---------------------- CORE FUNCTIONS ---------------------- #
 def get_weather(city):
+    
     """Fetch current weather data for a city."""
     params = {"q": city, "appid": API_KEY, "units": "metric"}
     response = requests.get(BASE_URL, params=params)
